@@ -79,7 +79,7 @@ export default function VerifyEmailPage() {
   if (isVerified) {
     return (
       <ProtectedRoute>
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+        <div className="min-h-screen flex items-center justify-center bg-background px-4">
           <div className="w-full max-w-md">
             <div className="flex flex-col">
               <div className="flex items-center gap-2 justify-center mb-6">
@@ -95,8 +95,8 @@ export default function VerifyEmailPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="text-center py-6">
-                    <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-                    <p className="text-gray-600 mb-4">
+                    <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
+                    <p className="text-foreground mb-4">
                       Your email address <strong>{user?.email}</strong> has been verified.
                     </p>
                     <Link href="/dashboard">
@@ -120,8 +120,8 @@ export default function VerifyEmailPage() {
         <div className="w-full max-w-md">
           <div className="flex flex-col">
             <div className="flex items-center gap-2 justify-center mb-6">
-              <Files className="w-6 h-6 text-gray-700" />
-              <span className="text-gray-700 font-medium text-lg">Acme Inc.</span>
+              <Files className="w-6 h-6 text-foreground" />
+              <span className="text-foreground font-medium text-lg">Acme Inc.</span>
             </div>
             <Card>
               <CardHeader className="text-center">
@@ -139,25 +139,25 @@ export default function VerifyEmailPage() {
                 <FieldGroup>
                   {error && (
                     <Field>
-                      <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-sm flex items-center gap-2">
+                      <Alert variant="destructive">
                         <XCircle className="w-4 h-4" />
-                        {error}
-                      </div>
+                        <AlertDescription>{error}</AlertDescription>
+                      </Alert>
                     </Field>
                   )}
 
                   {isVerifying ? (
                     <div className="text-center py-6">
-                      <Loader2 className="w-12 h-12 text-blue-500 mx-auto mb-4 animate-spin" />
-                      <p className="text-gray-600">Verifying your email...</p>
+                      <Loader2 className="w-12 h-12 text-primary mx-auto mb-4 animate-spin" />
+                      <p className="text-muted-foreground">Verifying your email...</p>
                     </div>
                   ) : (
                     <div className="text-center py-6">
-                      <Mail className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-600 mb-4">
+                      <Mail className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                      <p className="text-foreground mb-4">
                         We've sent a verification link to <strong>{user?.email}</strong>
                       </p>
-                      <p className="text-sm text-gray-500 mb-6">
+                      <p className="text-sm text-muted-foreground mb-6">
                         Click the link in the email to verify your account. If you didn't receive the email, click the button below to resend it.
                       </p>
                       <Button 

@@ -15,17 +15,17 @@ export default function DashboardPage() {
       <DashboardLayout>
         <div className="space-y-6">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Welcome back, {user?.name}!</h1>
-            <p className="text-gray-600 mt-2">Here's what's happening with your account today.</p>
+            <h1 className="text-3xl font-bold text-foreground">Welcome back, {user?.name}!</h1>
+            <p className="text-muted-foreground mt-2">Here's what's happening with your account today.</p>
           </div>
 
           {!user?.email_verified_at && (
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex items-center justify-between">
+            <div className="bg-muted border border-border rounded-lg p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-yellow-600" />
+                <Mail className="w-5 h-5 text-muted-foreground" />
                 <div>
-                  <p className="font-medium text-yellow-900">Verify your email address</p>
-                  <p className="text-sm text-yellow-700">Please verify your email to access all features.</p>
+                  <p className="font-medium text-foreground">Verify your email address</p>
+                  <p className="text-sm text-muted-foreground">Please verify your email to access all features.</p>
                 </div>
               </div>
               <Link href="/verify-email">
@@ -38,37 +38,37 @@ export default function DashboardPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="bg-white shadow rounded-lg p-6">
-              <h3 className="text-sm font-medium text-gray-500 mb-2">Email</h3>
-              <p className="text-lg font-semibold text-gray-900">{user?.email}</p>
+              <h3 className="text-sm font-medium text-muted-foreground mb-2">Email</h3>
+              <p className="text-lg font-semibold text-foreground">{user?.email}</p>
             </div>
-            <div className="bg-white shadow rounded-lg p-6">
-              <h3 className="text-sm font-medium text-gray-500 mb-2">Account Created</h3>
-              <p className="text-lg font-semibold text-gray-900">
+            <div className="bg-card shadow rounded-lg p-6">
+              <h3 className="text-sm font-medium text-muted-foreground mb-2">Account Created</h3>
+              <p className="text-lg font-semibold text-foreground">
                 {user?.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A'}
               </p>
             </div>
-            <div className="bg-white shadow rounded-lg p-6">
-              <h3 className="text-sm font-medium text-gray-500 mb-2">Email Verified</h3>
-              <p className="text-lg font-semibold text-gray-900">
+            <div className="bg-card shadow rounded-lg p-6">
+              <h3 className="text-sm font-medium text-muted-foreground mb-2">Email Verified</h3>
+              <p className="text-lg font-semibold text-foreground">
                 {user?.email_verified_at ? 'Yes' : 'No'}
               </p>
             </div>
           </div>
 
-          <div className="bg-white shadow rounded-lg p-6">
+          <div className="bg-card shadow rounded-lg p-6">
             <h2 className="text-xl font-semibold mb-4">Account Information</h2>
             <div className="space-y-3">
               <div className="flex justify-between py-2 border-b">
-                <span className="text-gray-600">Name</span>
-                <span className="font-medium">{user?.name}</span>
+                <span className="text-muted-foreground">Name</span>
+                <span className="font-medium text-foreground">{user?.name}</span>
               </div>
               <div className="flex justify-between py-2 border-b">
-                <span className="text-gray-600">Email</span>
-                <span className="font-medium">{user?.email}</span>
+                <span className="text-muted-foreground">Email</span>
+                <span className="font-medium text-foreground">{user?.email}</span>
               </div>
               <div className="flex justify-between py-2 border-b">
-                <span className="text-gray-600">Email Verified</span>
-                <span className="font-medium">
+                <span className="text-muted-foreground">Email Verified</span>
+                <span className="font-medium text-foreground">
                   {user?.email_verified_at 
                     ? new Date(user.email_verified_at).toLocaleDateString()
                     : 'Not verified'
@@ -76,7 +76,7 @@ export default function DashboardPage() {
                 </span>
               </div>
               <div className="flex justify-between py-2">
-                <span className="text-gray-600">Member Since</span>
+                <span className="text-muted-foreground">Member Since</span>
                 <span className="font-medium">
                   {user?.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A'}
                 </span>

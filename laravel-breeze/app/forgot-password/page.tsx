@@ -19,6 +19,7 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import Link from 'next/link';
 
 export default function ForgotPasswordPage() {
@@ -50,12 +51,12 @@ export default function ForgotPasswordPage() {
 
   return (
     <GuestRoute>
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <div className="w-full max-w-md">
           <div className="flex flex-col">
             <div className="flex items-center gap-2 justify-center mb-6">
-              <Files className="w-6 h-6 text-gray-700" />
-              <span className="text-gray-700 font-medium text-lg">Acme Inc.</span>
+              <Files className="w-6 h-6 text-foreground" />
+              <span className="text-foreground font-medium text-lg">Acme Inc.</span>
             </div>
             <Card className="mb-6">
               <CardHeader className="text-center">
@@ -70,8 +71,8 @@ export default function ForgotPasswordPage() {
               <CardContent>
                 {isSuccess ? (
                   <div className="text-center py-6">
-                    <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-                    <p className="text-gray-600 mb-4">
+                    <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
+                    <p className="text-foreground mb-4">
                       We've sent a password reset link to <strong>{email}</strong>
                     </p>
                     <Link href="/login">
@@ -85,9 +86,9 @@ export default function ForgotPasswordPage() {
                     <FieldGroup>
                       {errors.general && (
                         <Field>
-                          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-sm">
-                            {errors.general[0]}
-                          </div>
+                          <Alert variant="destructive">
+                            <AlertDescription>{errors.general[0]}</AlertDescription>
+                          </Alert>
                         </Field>
                       )}
 
@@ -102,7 +103,7 @@ export default function ForgotPasswordPage() {
                           required
                         />
                         {errors.email && (
-                          <p className="text-red-500 text-xs mt-1">{errors.email[0]}</p>
+                          <p className="text-destructive text-xs mt-1">{errors.email[0]}</p>
                         )}
                       </Field>
 

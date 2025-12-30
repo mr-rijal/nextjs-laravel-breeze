@@ -19,6 +19,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 
 interface RegisterFormProps {
   formData: {
@@ -54,8 +55,8 @@ export function RegisterForm({
     <div className={cn("flex flex-col", className)}>
       {companyName && (
         <div className="flex items-center gap-2 justify-center mb-6">
-          <Files className="w-6 h-6 text-gray-700" />
-          <span className="text-gray-700 font-medium text-lg">{companyName}</span>
+          <Files className="w-6 h-6 text-foreground" />
+          <span className="text-foreground font-medium text-lg">{companyName}</span>
         </div>
       )}
       <Card className="mb-6">
@@ -70,9 +71,9 @@ export function RegisterForm({
             <FieldGroup>
               {errors.general && (
                 <Field>
-                  <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-sm">
-                    {errors.general[0]}
-                  </div>
+                  <Alert variant="destructive">
+                    <AlertDescription>{errors.general[0]}</AlertDescription>
+                  </Alert>
                 </Field>
               )}
 
@@ -87,7 +88,7 @@ export function RegisterForm({
                   required
                 />
                 {errors.name && (
-                  <p className="text-red-500 text-xs mt-1">{errors.name[0]}</p>
+                  <p className="text-destructive text-xs mt-1">{errors.name[0]}</p>
                 )}
               </Field>
 
@@ -102,7 +103,7 @@ export function RegisterForm({
                   required
                 />
                 {errors.email && (
-                  <p className="text-red-500 text-xs mt-1">{errors.email[0]}</p>
+                  <p className="text-destructive text-xs mt-1">{errors.email[0]}</p>
                 )}
               </Field>
               
@@ -116,7 +117,7 @@ export function RegisterForm({
                   required
                 />
                 {errors.password && (
-                  <p className="text-red-500 text-xs mt-1">{errors.password[0]}</p>
+                  <p className="text-destructive text-xs mt-1">{errors.password[0]}</p>
                 )}
               </Field>
 
@@ -130,7 +131,7 @@ export function RegisterForm({
                   required
                 />
                 {errors.password_confirmation && (
-                  <p className="text-red-500 text-xs mt-1">{errors.password_confirmation[0]}</p>
+                  <p className="text-destructive text-xs mt-1">{errors.password_confirmation[0]}</p>
                 )}
               </Field>
 
@@ -153,7 +154,7 @@ export function RegisterForm({
           </form>
         </CardContent>
       </Card>
-      <FieldDescription className="text-center text-sm text-gray-500">
+      <FieldDescription className="text-center text-sm text-muted-foreground">
         By clicking continue, you agree to our <a href="#" className="underline-offset-4 hover:underline">Terms of Service</a>{" "}
         and <a href="#" className="underline-offset-4 hover:underline">Privacy Policy</a>.
       </FieldDescription>
