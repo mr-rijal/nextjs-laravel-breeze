@@ -23,7 +23,11 @@ export default function LoginPage() {
     setIsSubmitting(true);
     
     try {
-      await login(formData);
+      const result = await login(formData);
+      if (result?.requiresTwoFactor) {
+        router.push('/two-factor-challenge');
+        return;
+      }
     } catch (error: any) {
       if (error.response?.data?.errors) {
         setErrors(error.response.data.errors);

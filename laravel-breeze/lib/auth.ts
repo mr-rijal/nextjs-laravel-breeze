@@ -16,6 +16,8 @@ export interface User {
   email_verified_at: string | null;
   created_at: string;
   updated_at: string;
+  two_factor_enabled?: boolean;
+  two_factor_confirmed?: boolean;
 }
 
 export interface AuthResponse {
@@ -36,6 +38,11 @@ export interface LoginData {
   remember?: boolean;
 }
 
+export interface TwoFactorChallengeData {
+  code?: string;
+  recovery_code?: string;
+}
+
 export const authService = {
   // Get CSRF cookie
   async csrf() {
@@ -53,6 +60,13 @@ export const authService = {
   async login(data: LoginData): Promise<AuthResponse> {
     await this.csrf();
     const response = await api.post('/login', data);
+    return response.data;
+  },
+
+  // Two Factor Authentication Challenge (during login)
+  async twoFactorChallenge(data: TwoFactorChallengeData): Promise<AuthResponse> {
+    await this.csrf();
+    const response = await api.post('/two-factor-challenge', data);
     return response.data;
   },
 
@@ -113,5 +127,63 @@ export const authService = {
       return `${window.location.origin}/auth/${provider}/callback`;
     }
     return `/auth/${provider}/callback`;
+  },
+
+  // Two Factor Authentication: Enable 2FA
+  async enableTwoFactor(): Promise<{ qr_code_svg: string; recovery_codes: string[] }> {
+    await this.csrf();
+    const response = await api.post('/user/two-factor-authentication');
+    return response.data;
+  },
+
+  // Two Factor Authentication: Confirm 2FA setup
+  async confirmTwoFactor(code: string): Promise<{ recovery_codes: string[] }> {
+    await this.csrf();
+    const response = await api.post('/user/confirmed-two-factor-authentication', { code });
+    return response.data;
+  },
+
+  // Two Factor Authentication: Disable 2FA
+  async disableTwoFactor(): Promise<void> {
+    await this.csrf();
+    await api.delete('/user/two-factor-authentication');
+  },
+
+  // Two Factor Authentication: Get QR Code
+  async getTwoFactorQrCode(): Promise<{ svg: string }> {
+    const response = await api.get('/user/two-factor-qr-code');
+    return response.data;
+  },
+
+  // Two Factor Authentication: Get Recovery Codes
+  async getTwoFactorRecoveryCodes(): Promise<{ recovery_codes: string[] }> {
+    const response = await api.get('/user/two-factor-recovery-codes');
+    return response.data;
+  },
+
+  // Update profile
+  async updateProfile(data: { name: string; email: string }): Promise<User> {
+    await this.csrf();
+    const response = await api.put('/user/profile-information', data);
+    return response.data;
+  },
+
+  // Change password
+  async updatePassword(data: {
+    current_password: string;
+    password: string;
+    password_confirmation: string;
+  }): Promise<{ message: string }> {
+    await this.csrf();
+    const response = await api.put('/user/password', data);
+    return response.data;
+  },
+
+  // Delete account
+  async deleteAccount(password: string): Promise<void> {
+    await this.csrf();
+    await api.delete('/user', {
+      data: { password },
+    });
   },
 };

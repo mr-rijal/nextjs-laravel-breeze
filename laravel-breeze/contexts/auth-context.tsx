@@ -2,18 +2,19 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { authService, User, RegisterData, LoginData } from '@/lib/auth';
+import { authService, User, RegisterData, LoginData, TwoFactorChallengeData } from '@/lib/auth';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
   register: (data: RegisterData) => Promise<void>;
-  login: (data: LoginData) => Promise<void>;
+  login: (data: LoginData) => Promise<{ requiresTwoFactor?: boolean }>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   sendEmailVerification: () => Promise<void>;
   socialiteRedirect: (provider: string) => void;
   socialiteCallback: (provider: string) => Promise<void>;
+  twoFactorChallenge: (data: TwoFactorChallengeData) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -46,9 +47,44 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const login = async (data: LoginData) => {
-    await authService.login(data);
+    try {
+      const response = await authService.login(data);
+      
+      // Check if 2FA is required (Laravel Breeze returns this in response)
+      if (response.message === 'two-factor-challenge' || response.message?.includes('two-factor')) {
+        // Store login data for after 2FA verification
+        if (typeof window !== 'undefined') {
+          sessionStorage.setItem('pending_login', JSON.stringify(data));
+        }
+        return { requiresTwoFactor: true };
+      }
+      
+      const userData = await authService.getUser();
+      setUser(userData);
+      router.push('/dashboard');
+      return { requiresTwoFactor: false };
+    } catch (error: any) {
+      // Check if error indicates 2FA challenge is required
+      if (error.response?.status === 423 || error.response?.data?.message?.includes('two-factor')) {
+        if (typeof window !== 'undefined') {
+          sessionStorage.setItem('pending_login', JSON.stringify(data));
+        }
+        return { requiresTwoFactor: true };
+      }
+      throw error;
+    }
+  };
+
+  const twoFactorChallenge = async (data: TwoFactorChallengeData) => {
+    await authService.twoFactorChallenge(data);
     const userData = await authService.getUser();
     setUser(userData);
+    
+    // Clear pending login
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('pending_login');
+    }
+    
     router.push('/dashboard');
   };
 
@@ -116,6 +152,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sendEmailVerification,
       socialiteRedirect,
       socialiteCallback,
+      twoFactorChallenge,
     }}>
       {children}
     </AuthContext.Provider>

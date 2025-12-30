@@ -122,3 +122,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes caret-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
