@@ -1,0 +1,32 @@
+{
+    "name": "@expressforge/database",
+    "version": "0.1.0",
+    "description": "Database package for ExpressForge with Prisma integration",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsc --watch",
+        "lint": "eslint src --ext .ts",
+        "test": "vitest",
+        "clean": "rm -rf dist"
+    },
+    "dependencies": {
+        "@prisma/client": "^5.7.1"
+    },
+    "devDependencies": {
+        "@types/node": "^20.10.0",
+        "prisma": "^5.7.1",
+        "typescript": "^5.3.3",
+        "vitest": "^1.1.0"
+    },
+    "peerDependencies": {
+        "@expressforge/core": "workspace:*"
+    }
+}
