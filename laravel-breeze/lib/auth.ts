@@ -85,4 +85,33 @@ export const authService = {
     const response = await api.post('/reset-password', data);
     return response.data;
   },
+
+  // Send email verification
+  async sendEmailVerification(): Promise<{ message: string }> {
+    await this.csrf();
+    const response = await api.post('/email/verification-notification');
+    return response.data;
+  },
+
+  // Verify email
+  async verifyEmail(id: string, hash: string, expires: string, signature: string): Promise<{ message: string }> {
+    const response = await api.get('/email/verify', {
+      params: { id, hash, expires, signature },
+    });
+    return response.data;
+  },
+
+  // Socialite: Get redirect URL for OAuth provider
+  getSocialiteRedirectUrl(provider: string): string {
+    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+    return `${backendUrl}/auth/${provider}`;
+  },
+
+  // Socialite: Get callback URL (where Laravel redirects after OAuth)
+  getSocialiteCallbackUrl(provider: string): string {
+    if (typeof window !== 'undefined') {
+      return `${window.location.origin}/auth/${provider}/callback`;
+    }
+    return `/auth/${provider}/callback`;
+  },
 };
